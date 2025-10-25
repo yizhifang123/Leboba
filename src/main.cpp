@@ -31,7 +31,7 @@ void initialize() {
   // Configure your chassis controls
   chassis.opcontrol_curve_buttons_toggle(true);
   chassis.opcontrol_drive_activebrake_set(0.0);
-  chassis.opcontrol_curve_default_set(2.1, 4.3);
+  chassis.opcontrol_curve_default_set(2.1, 2.5);
   
   chassis.opcontrol_speed_max_set(127);
 
@@ -59,7 +59,7 @@ void initialize() {
 
 /**
  * Runs while the robot is in the disabled state of Field Management System or
- * the VEX Competition Switch, following either autonomous or opcontrol. When
+ * the VEX Competition Switch, follo either autonomous or opcontrol. When
  * the robot is enabled, this task will exit.
  */
 void disabled() {
@@ -185,7 +185,7 @@ void ez_template_extras() {
  */
 void opcontrol() {
   chassis.drive_brake_set(MOTOR_BRAKE_COAST); 
-
+ bool wing = false;
   // Set intake motor brake modes
   topscore.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
   bottomscore.set_brake_mode(pros::E_MOTOR_BRAKE_COAST);
@@ -231,12 +231,24 @@ void opcontrol() {
       // bottommid.move(0);
       // bottomback.move(0);
     }
+    if(master.get_digital(pros::E_CONTROLLER_DIGITAL_B)){
+            if(wing == false){
+                top.set(false);
+                bottom.set(true);
+                wing = true;
+            }
+            else{
+                top.set(true);
+                bottom.set(true);
+                wing = false;
+            }
+            
+            pros::delay(500);
+    }
     
 
 
     matchload.button_toggle(master.get_digital(pros::E_CONTROLLER_DIGITAL_A));
-    Wing1.button_toggle(master.get_digital(pros::E_CONTROLLER_DIGITAL_B));
-    Wing2.button_toggle(master.get_digital(pros::E_CONTROLLER_DIGITAL_B));
     pros::delay(ez::util::DELAY_TIME);
   } 
 }

@@ -15,9 +15,9 @@ inline pros::Motor bottomscore(2); //topfront
 // inline pros::Motor bottomback(-20);
 
 // Piston
-inline ez::Piston matchload('A'); //doinker
-inline ez::Piston Wing1('B');
-inline ez::Piston Wing2('H');
+inline ez::Piston matchload('F'); //doinker
+inline ez::Piston top('B');
+inline ez::Piston bottom('A');
 
 
 // Controller

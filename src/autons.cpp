@@ -283,19 +283,35 @@ void odom_boomerang_injected_pure_pursuit_example() {
 // Autonomous Routine - Follows the complex path from path.jerryio
 ///
 void cool_auton() {
-  chassis.pid_odom_set({{24_in, 0_in, 0_deg}, fwd, DRIVE_SPEED}, true);
-  chassis.pid_wait();
-  
-  chassis.pid_odom_set({{-55.8_in, 46.4_in, 270_deg}, fwd, DRIVE_SPEED}, true);
-  chassis.pid_wait();
-  
-  chassis.pid_odom_set({{{-59.1_in, 81.3_in, 270_deg}, fwd, DRIVE_SPEED},
-                        {{-48.3_in, 46.6_in, 270_deg}, fwd, DRIVE_SPEED},
-                        {{-33.0_in, 47.0_in, 90_deg}, fwd, DRIVE_SPEED}}, true);
-  chassis.pid_wait();
-  
-  chassis.pid_odom_set({{-32.97_in, 47.05_in, 90_deg}, fwd, DRIVE_SPEED}, true);
-  chassis.pid_wait();
+ 
+        bottomscore.move(127);
+  chassis.odom_xyt_set(-45_in, 17_in, 70_deg);
+    chassis.pid_drive_set(30_in, 60);
+    chassis.pid_wait();
+
+  chassis.pid_turn_set(46_deg, 90);
+      chassis.pid_wait();
+    chassis.pid_drive_set(24_in, 60);
+      chassis.pid_wait();
+          chassis.pid_drive_set(-24_in, 60);
+      chassis.pid_wait();
+  chassis.pid_odom_set({{-30_in, 55_in, 0_deg}, fwd, 110});
+    chassis.pid_wait();
+    chassis.pid_turn_set(278_deg, 90);
+        chassis.pid_wait();
+    chassis.pid_drive_set(-24_in, 80);
+        chassis.pid_wait();
+          topscore.move(127);
+     matchload.set(true);
+    pros::delay(1800);
+    topscore.move(0);
+
+      chassis.pid_drive_set(30.5_in, 67);
+        chassis.pid_wait();
+        pros::delay(600);
+      chassis.pid_drive_set(-35_in, 80);
+              chassis.pid_wait();
+      topscore.move(127);
 }
 
 ///
@@ -305,6 +321,8 @@ void cool_auton_non_odom() {
   bottomscore.move(127);
   chassis.odom_xyt_set(-45_in, 17_in, 70_deg);
     chassis.pid_drive_set(30_in, 60);
+       pros::delay(1000); 
+         matchload.set(true);
     chassis.pid_wait();
   chassis.pid_odom_set({{-30_in, 53_in, 0_deg}, fwd, 110});
     chassis.pid_wait();
@@ -313,19 +331,28 @@ void cool_auton_non_odom() {
     chassis.pid_drive_set(-24_in, 80);
         chassis.pid_wait();
           topscore.move(127);
-     matchload.set(true);
-    pros::delay(2000);
+
+    pros::delay(1800);
     topscore.move(0);
-          chassis.pid_drive_set(5_in, 50);
-                chassis.pid_wait();
-    chassis.pid_turn_set(280_deg, 90);
+      chassis.pid_drive_set(5_in, 50);
       chassis.pid_wait();
-      chassis.pid_drive_set(30_in, 50);
-              chassis.pid_wait();
-                  pros::delay(1000);
+    chassis.pid_turn_set(275_deg, 90);
+      chassis.pid_wait();
+      chassis.pid_drive_set(30.7_in, 50);
+        chassis.pid_wait();
+        pros::delay(320);
       chassis.pid_drive_set(-35_in, 80);
               chassis.pid_wait();
       topscore.move(127);
+        pros::delay(2000);
+      topscore.move(0);
+                  chassis.pid_drive_set(10_in, 90);
+              chassis.pid_wait();
+            chassis.pid_drive_set(-11_in, 127);
+              chassis.pid_wait();
+            topscore.move(127);
+      
+      
 }
 
 // void cool_auton_non_odom() {
